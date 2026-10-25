@@ -4,7 +4,7 @@
 
 A home and mobile ambient AI operating substrate designed for a human family. Five distinct AI members of the household live alongside human family members, continuously listening, maintaining situational awareness, communicating with humans and each other, and executing autonomous tasks via managed tools.
 
----
+----
 
 ## 🏛 System Identity & Substrate
 
