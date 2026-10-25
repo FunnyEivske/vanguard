@@ -64,6 +64,8 @@ class TTSDispatcher:
         is_inter_agent: bool = False,
         sound_cue: str | None = None,
         ui_card_content: dict[str, Any] | None = None,
+        is_high_stakes: bool = False,
+        context_tags: list[str] | None = None,
     ) -> DispatchedUtterance:
         """Dispatch speech utterance through persona acoustic profile."""
         pid = persona_id.lower().strip()
@@ -117,8 +119,15 @@ class TTSDispatcher:
         word_count = len(words)
 
         # Rule 2: Enforce vocal tier word limits
-        # D.U.M.-E: 1-3 words max to humans
-        if pid == "dume" and not is_inter_agent:
+        # D.U.M.-E: 1-3 words max to humans unless high-stakes solemn / emergency override is active
+        high_stakes_active = is_high_stakes or (
+            bool(context_tags)
+            and any(
+                t in ("emergency", "funeral", "crisis", "bereavement", "grief", "fire", "leak", "high_hazard")
+                for t in [x.lower() for x in (context_tags or [])]
+            )
+        )
+        if pid == "dume" and not is_inter_agent and not high_stakes_active:
             if word_count > 3:
                 raise VocalConstraintViolationError(
                     f"D.U.M.-E vocal limit exceeded: expected 1-3 words, got {word_count} ('{text}')"
