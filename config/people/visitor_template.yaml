@@ -12,3 +12,9 @@ permissions:
   access_shared_household_graph: "sanitized_public"
 greeting_persona: "jarvis"
 politeness_level: "formal"
+
+# Dynamic Welcome & Greeting Weights
+greeting_affinities:
+  jarvis: 0.75  # Formell, høflig britisk velkomst til gjester
+  friday: 0.20  # Pragmatisk vennlig
+  edith: 0.05

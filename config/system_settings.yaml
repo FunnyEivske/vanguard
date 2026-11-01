@@ -17,6 +17,13 @@ supported_languages:
   - "nb-NO"
 default_language: "nb-NO"
 
+# LLM Provider Configuration
+llm:
+  provider: "gemini" # options: gemini, ollama, mock
+  gemini:
+    model: "gemini-flash-latest" # Points directly to Google's latest Gemini Flash release
+    temperature: 0.7
+
 # Hardware Configuration (Abstracted for future room array scale-up)
 hardware:
   mode: "workstation_single_endpoint" # options: workstation_single_endpoint, multi_room_array

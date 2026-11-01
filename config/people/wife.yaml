@@ -1,12 +1,16 @@
 id: "wife"
-name: "Wife"
+name: "Mika"
+aliases:
+  - "Mika"
+  - "mamma"
+  - "mor"
 relationship: "Mother / Primary Operator"
 role: "family_head"
 preferred_languages:
   - "nb-NO"
   - "en-US"
 accent_affinity: "Norwegian"
-voice_print_id: "vp_wife_01"
+voice_print_id: "vp_mika_01"
 permissions:
   full_administrative_access: true
   lead_mode_override: true
@@ -14,3 +18,13 @@ permissions:
   sandbox_override: true
 primary_room: "living_room"
 confidante_persona: "friday"
+
+# Dynamic Welcome & Greeting Weights
+greeting_affinities:
+  friday: 0.65  # Høyest sjanse for Friday (varm, pålitelig støttespiller)
+  jarvis: 0.25  # Jarvis kan også ønske velkommen (høflig, dannet husvakt)
+  edith: 0.10   # Edith sporadisk/muntert
+
+dynamics:
+  jarvis: "Respectful, protective estate manager. Ensures household systems and privacy run seamlessly for Mika."
+  friday: "Warm, reliable confidante and practical day-to-day organizer."

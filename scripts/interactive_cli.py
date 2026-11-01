@@ -57,6 +57,17 @@ async def run_cli() -> None:
     floor = FloorManager(event_bus=bus)
     llm = get_llm_provider()
     engine = PersonaEngine(personas_dir=personas_dir, llm_provider=llm)
+
+    # Status indication of LLM engine
+    if hasattr(llm, "api_key") and getattr(llm, "api_key", None):
+        print(f"  [AI Engine]: LIVE GEMINI ({getattr(llm, 'model', 'gemini-2.8-flash')}) - Ekte tenkende intelligens er AKTIV!\n")
+    else:
+        print("  [AI Engine]: OFFLINE MOCK-MODUS (Forhåndsprogrammerte mal-svar)")
+        print("  [MERK]: For å koble på ekte Gemini Flash, lukk og kjør dette i PowerShell:")
+        print("          $env:GEMINI_API_KEY = \"din-api-nøkkel\"")
+        print("          $env:LLM_PROVIDER = \"gemini\"")
+        print("          python scripts/interactive_cli.py\n")
+
     memory = ThreeTierMemoryManager(event_bus=bus)
     tts = TTSDispatcher(personas_config=engine.personas)
     name_spotter = NameSpotter()
@@ -216,11 +227,8 @@ async def run_cli() -> None:
             cue = f" (Sound: {p_resp.sound_cue})" if p_resp.sound_cue else ""
             card = f" | [UI Card: {p_resp.ui_card.get('telemetry') or p_resp.ui_card.get('meaning') or p_resp.ui_card.get('title')}]" if p_resp.ui_card else ""
 
-            # Drive meter snapshot
-            state = engine.psyche.get_state(turn_result.addressed_persona)
-            meter = f"[Arousal: {state.arousal:.2f} | Valence: {state.valence:+.2f}]"
-
-            print(f"\n  • {pid} {meter}: \"{spoken}\"{cue}{card}")
+            # Clean output (no raw mathematical meters in dialog line)
+            print(f"\n  • {pid}: \"{spoken}\"{cue}{card}")
 
             # Print daemon background actions if triggered
             for daemon_action in turn_result.daemon_actions:

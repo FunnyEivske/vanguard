@@ -1,4 +1,11 @@
 family_unit: "children"
+
+# Dynamic Welcome & Greeting Weights
+greeting_affinities:
+  edith: 0.70   # Høyest sjanse for Edith (leken, energisk, barnevennlig)
+  friday: 0.20  # Friday varm storesøster
+  jarvis: 0.10  # Jarvis dannet, rolig onkel/bror
+
 members:
   - id: "child_elder"
     name: "Child (Elder)"
