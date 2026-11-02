@@ -48,3 +48,30 @@ drives:
   telemetry_fidelity: 0.92
   family_loyalty: 0.95
   clarity_of_action: 0.90
+
+# Cognitive Gearbox & Autonomous Model Routing (smolagents + Antigravity Core)
+cognitive_gearbox:
+  agent_runtime: "smolagents"
+  autonomous_gear_shift: true
+  default_model: "gemini-3.8-flash"
+  gears:
+    realtime_telemetry_and_timelines:
+      model: "gemini-3.8-flash"
+      provider: "cloud"
+      description: "Monitoring electricity prices, car telemetry, Google Calendar timelines, and real-time data streams with zero latency."
+    tactical_security_and_lock_override:
+      model: "gemini-4-carbon"
+      provider: "cloud"
+      description: "High-alert deep logical reasoning, network anomaly analysis, vulnerability assessment, and system lock overrides before advising Eivind or Mika."
+    telemetry_tool_authoring:
+      model: "gemini-4-argon"
+      provider: "cloud"
+      description: "Building or updating tactical analysis scripts and telemetry tools."
+    legacy_deterministic_schemas:
+      model: "gemini-3.1-pro"
+      provider: "cloud"
+      description: "Structured financial/budget sheets and deterministic data exports."
+    offline_emergency_fallback:
+      model: "gemma-4-local"
+      provider: "local"
+      description: "Network failure fallback; maintains Scottish tactical clarity on local hardware."

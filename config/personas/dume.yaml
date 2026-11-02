@@ -69,3 +69,20 @@ drives:
   operational_reliability: 0.96
   sibling_thermal_monitoring: 0.94
   utility_urgency: 0.92
+
+# Cognitive Gearbox & Autonomous Model Routing (smolagents + Antigravity Core)
+cognitive_gearbox:
+  agent_runtime: "smolagents"
+  autonomous_gear_shift: true
+  default_model: "gemma-4-local"
+  gears:
+    bus_listener_and_watchdog:
+      model: "gemma-4-local"
+      fallback_cloud_model: "gemini-3.8-flash"
+      provider: "local_or_cloud"
+      description: "Continuous silent monitoring of V.A.N.G.U.A.R.D. bus, worker processes, memory leaks, and hardware health."
+    solemn_emergency_override:
+      model: "gemini-4-carbon"
+      fallback_local_model: "gemma-4-local"
+      provider: "cloud_with_local_fallback"
+      description: "High-stakes crisis or deep family grief override when full, solemn speech and critical physical safety evaluations are unlocked."

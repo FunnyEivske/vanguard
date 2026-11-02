@@ -2,6 +2,8 @@
 
 > **V**ersatile **A**rtificial **N**etwork for **G**lobal **U**tility, **A**utonomous **R**easoning, & **D**efense
 
+> 📄 **Masterplans (Norwegian):** [Full Masterplan (`docs/MASTER_PLAN.md`)](docs/MASTER_PLAN.md) | [Midlertidig Pre-House Masterplan (`docs/MIDLERTIDIG_MASTER_PLAN.md`)](docs/MIDLERTIDIG_MASTER_PLAN.md)
+
 A home and mobile ambient AI operating substrate designed for a human family. Five distinct AI members of the household live alongside human family members, continuously listening, maintaining situational awareness, communicating with humans and each other, and executing autonomous tasks via managed tools.
 
 ----

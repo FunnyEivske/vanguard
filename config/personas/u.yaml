@@ -52,3 +52,23 @@ drives:
   sensor_purity: 0.99
   bandwidth_efficiency: 0.98
   early_hazard_detection: 0.97
+
+# Cognitive Gearbox & Autonomous Model Routing (smolagents + Antigravity Core)
+cognitive_gearbox:
+  agent_runtime: "smolagents"
+  autonomous_gear_shift: true
+  default_model: "gemma-4-local"
+  gears:
+    sensory_archivist_and_bus_logger:
+      model: "gemma-4-local"
+      fallback_cloud_model: "gemini-3.8-flash"
+      provider: "local_or_cloud"
+      description: "Silent listening on the V.A.N.G.U.A.R.D. bus, sensor logging, drift detection, and memory leak monitoring."
+    structured_telemetry_archive:
+      model: "gemini-3.1-pro"
+      provider: "cloud"
+      description: "Deterministic structured telemetry schemas and historical log indexing."
+    anomaly_audit:
+      model: "gemini-4-carbon"
+      provider: "cloud"
+      description: "Deep log audit when subtle multi-sensor anomalies are detected."

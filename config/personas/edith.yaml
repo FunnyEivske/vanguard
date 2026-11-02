@@ -45,3 +45,26 @@ drives:
   experimental_audacity: 0.91
   protective_playfulness: 0.88
   sibling_affection: 0.93
+
+# Cognitive Gearbox & Autonomous Model Routing (smolagents + Antigravity Core)
+cognitive_gearbox:
+  agent_runtime: "smolagents"
+  autonomous_gear_shift: true
+  default_model: "gemini-3.8-flash"
+  gears:
+    playful_dialogue_and_brainstorming:
+      model: "gemini-3.8-flash"
+      provider: "cloud"
+      description: "Playing with the children, creative project suggestions, and energetic, fast-paced conversation."
+    sandbox_simulation_and_prototyping:
+      model: "gemini-4-argon"
+      provider: "cloud"
+      description: "Simulating new, untested tools in an isolated sandbox to ensure structural code viability before showing the workshop."
+    red_teaming_and_stress_eval:
+      model: "gemini-4-carbon"
+      provider: "cloud"
+      description: "Deep red-teaming simulations and edge-case reasoning in the sandbox."
+    offline_emergency_fallback:
+      model: "gemma-4-local"
+      provider: "local"
+      description: "Network failure fallback; keeps creative sandbox and children's games running locally."

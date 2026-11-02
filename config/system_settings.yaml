@@ -52,3 +52,25 @@ governance:
   allow_ai_override_of_human: false
   allow_default_speaker: false
   emergency_kill_switch_enabled: true
+
+  # Human Freedom & Anti-Coercion Constitution ("No I, Robot Trap")
+  human_freedom_priority:
+    core_mission: "Make everyday life easier, freer, safer, and more enjoyable on the family's own terms."
+    human_autonomy_above_risk_minimization: true
+    forbid_physical_or_digital_confinement: true
+    forbid_unrequested_lockdown: true
+    role_definition: "advisor_and_helper_never_warden"
+
+  # Epistemic Honesty & Truth Contract
+  truth_contract:
+    forbid_hallucination_and_guessing: true
+    admit_missing_data_explicitly: true
+    propose_sandbox_tool_creation_when_data_missing: true
+
+# Token Economy & Cost Guardrails ("Zero-Token Idle")
+token_economy:
+  zero_token_idle: true                  # Event-driven only; zero cloud polling when idle
+  single_speaker_llm_invocation: true    # Floor Control selects 1 speaker in Python before calling LLM
+  background_daemons_default_local: true # D.U.M.-E and U use local Gemma 4 / Python rules by default
+  subagent_max_steps_per_task: 5         # Hard loop breaker for smolagents workers
+  auto_downgrade_to_flash_or_local_on_budget_spike: true

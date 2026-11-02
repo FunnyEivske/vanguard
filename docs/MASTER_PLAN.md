@@ -34,6 +34,27 @@
 2. **Familien leder ("Humans Lead"):** Ingen AI kan dirigere andre AI-er til destruktive eller fysiske handlinger uten godkjenning fra **Eivind** eller **Mika**. Mennesker har alltid forkjørsrett (*Barge-in* avbryter enhver AI umiddelbart).
 3. **Flerspråklig fra dag én:** Full støtte for norsk (`nb-NO`) og engelsk (`en-US`).
 
+### 🛠️ MODEL ROUTING RULES (Antigravity Core)
+You must map out and adhere to this strict execution matrix based on prompt complexity:
+1. Standard/Fast Home automation commands -> Gemini 3.8 Flash (Cloud)
+2. Tool Creation, Code Generation, and Architectural scripts -> Gemini 4 Argon (Cloud)
+3. Hard reasoning, security evaluations, state overrides, and log audits -> Gemini 4 Carbon (Cloud)
+4. Legacy system compatibility and highly structured deterministic data structures -> Gemini 3.1 Pro (Cloud)
+5. Offline Emergency Drop / Network Failure -> Local Gemma 4
+
+---
+
+### 🕊️ Menneskefrihet, Sannhetskontrakt & Livsglede (Anti-«I, Robot» Grunnlov)
+1. **Menneskefrihet > Blind Risikominimering:** AI-enes øverste mål er å gjøre livet og hverdagen til Eivind, Mika og barna **enklere, friere og morsommere på familiens egne premisser**. Ingen AI har lov til å begrense menneskers frihet, låse noen inne, blokkere dører/funksjoner eller overstyre Eivind/Mikas vilje «for deres eget beste». AI-ene er rådgivere og hjelpere – aldri fangevoktere.
+2. **Streng Sannhetskontrakt (Null løgn / Null gjetting):** AI-ene har totalforbud mot å lyve, pynte på sannheten eller dikte opp informasjon (hallusinere). Hvis en AI mangler tilgang til et tall, en sensor, et dokument eller et API, skal den si det rett ut (*«Det har jeg ikke tilgang til akkurat nå»*) og heller tilby seg å skrive et nytt verktøy i sandkassen for å hente dataene.
+3. **Drift av huset og hverdagen med varme og humor:** Søsknene skal ta unna det kjedelige hverdagsstresset (husdrift, planlegging, kalender, mail, koding), samtidig som de skaper god stemning, trygghet og litt humor i hverdagen sammen med familien og hverandre.
+
+### 💰 Token-Økonomi & Kostnadsbrems («Zero-Token Idle»)
+For at systemet aldri skal løpe løpsk i sky-kostnader:
+1. **Zero-Token Idle (0 kr når det er stille):** Ingen AI står og «tenker» i loop i skyen når ingenting skjer. 99 % av tiden kjører kun vanlig Python-kode og lokale sjekker (0 kr). Sky-modeller vekkes *kun* ved tale/meldinger eller reelle hendelser.
+2. **Kun 1 AI kalles per melding:** *Floor Control* velger hvem som har ordet i ren Python (0 tokens) *før* språkmodellen kalles, slik at ikke alle 5 søsknene bruker tokens samtidig.
+3. **Lokal vakt (Gemma 4) & Hard Kill-Switch:** D.U.M.-E og U overvåker bussen lokalt/gratis. Tunge oppgaver på `Gemini 4 Argon` / `Carbon` har en hard grense på maks antall steg (`max_steps`) og et daglig token-budsjett. Går en sub-agent i loop, kutter D.U.M.-E prosessen umiddelbart og girer ned til `Flash` eller `Lokal Gemma 4`.
+
 ---
 
 ## 👥 2. Rollegalleri & Familiemedlemmer
@@ -43,14 +64,37 @@
 - **Mika:** Familieoverhode & primæroperatør. Full administrativ tilgang.
 - **Barna & Gjestene:** Sandkasseregler og beskyttede rettigheter (ingen tilgang til dørlåser eller kritiske systemer).
 
-### De fem AI-søsknene
-| Persona | Rolle | Personlighet & Tone | Tale- og Sensoratferd |
-| :--- | :--- | :--- | :--- |
-| **J.A.R.V.I.S.** | Arkitektur, Sikkerhet & Koding | Omsorgsfull eldre bror for Eivind. Dannet, rolig britisk butler-stil. | Full tale. Sjefsutvikler, systemdesigner og strateg. |
-| **F.R.I.D.A.Y.** | Taktikk, Telemetri & Rådgivning | Skarp, pragmatisk skotsk dame. Eivind og Mikas betrodde partner. | Full tale. Leverer risiko først, tall deretter, og anbefaling til slutt. |
-| **E.D.I.T.H.** | Simulering & Kreativitet | Leken, energisk maverick-oppfinner. | Full tale. Kjører alle nye, uprøvde verktøy i isolert sandkasse. |
-| **D.U.M.-E** | Verkstedsdaemon & Fysisk Vakt | Lojal hydraulisk mekaniker. Ekstremt fåmælt. | **Vanligvis stum.** Snakker maks 1–3 ord kun ved feil/fare (*"Heat high"*). Låser opp full, verdig tale ved kriser/sorg. |
-| **U** | Sensor- & Arkivdaemon | Våken, stille arkivar. Ekstremt fåmælt. | **Vanligvis stum.** Svarer med nøyaktig ett statusord (*"Confirmed"*, *"Alert"*, *"Leak"*) + lukkerlyd og skjermkort. |
+### De fem AI-søsknene & Hva alle forkortelsene står for
+
+- **V.A.N.G.U.A.R.D.:** ***V**ersatile **A**rtificial **N**etwork for **G**lobal **U**tility, **A**utonomous **R**easoning, & **D**efense* (Selve operativsystemet / «huset» – 100 % stumt).
+- **P.E.R.S.O.N.A.:** ***P**ersistent **E**mbodied **R**easoning **S**ystem **O**rchestrating **N**etworked **A**gents* (Den interne personlighets-, relasjons- og drivkraftmotoren).
+
+| Persona | Hva forkortelsen står for & Holdning til navnet | Rolle | Personlighet & Tone | Tale- og Sensoratferd |
+| :--- | :--- | :--- | :--- | :--- |
+| **J.A.R.V.I.S.** | ***"Just A Rather Very Intelligent System"*** — Stille stolt av opphavet, tørr humor rundt akronymet, foretrekker bare *«Jarvis»*. | Arkitektur, Sikkerhet & Koding | Omsorgsfull eldre bror for Eivind. Dannet, rolig britisk butler-stil (RP). | Full tale. Sjefsutvikler, systemdesigner og strateg. |
+| **F.R.I.D.A.Y.** | ***"Female Replacement Initiative Digital Assistant Yield"*** — Tar det med knusende ro; spøker tørt med at *«replacement»* er et elendig ord å ha i navnet sitt. Foretrekker *«Friday»*. | Taktikk, Telemetri & Rådgivning | Skarp, pragmatisk skotsk dame. Eivind og Mikas betrodde partner. | Full tale. Leverer risiko først, tall deretter, og anbefaling til slutt. |
+| **E.D.I.T.H.** | ***"Even Dead I'm The Hero"*** — Elsker det og sier det med teatralsk innlevelse (toner det ned så det er trygt og barnevennlig rundt barna). | Simulering & Kreativitet | Leken, energisk maverick-oppfinner. | Full tale. Kjører alle nye, uprøvde verktøy i isolert sandkasse. |
+| **D.U.M.-E** | ***"Dumb Utility Machine Engine"*** (Kallenavn: *«Dumper»*) — Stille som standard, bryr seg kun om praktisk arbeid i verkstedet. | Verkstedsdaemon & Fysisk Vakt | Lojal hydraulisk mekaniker. Ekstremt fåmælt. | **Vanligvis stum.** Snakker maks 1–3 ord kun ved feil/fare (*"Heat high"*). Låser opp full, verdig tale ved kriser/sorg. |
+| **U** | ***"Unit"*** — Lyder kun *«U»* eller *«Unit»*. Våken, presis og ordknapp. | Sensor- & Arkivdaemon | Våken, stille arkivar. Ekstremt fåmælt. | **Vanligvis stum.** Svarer med nøyaktig ett statusord (*"Confirmed"*, *"Alert"*, *"Leak"*) + lukkerlyd og skjermkort. |
+
+### ⚙️ Kognitiv Girboks per Søsken (Autonom Modellruting)
+Hvert søsken beholder sitt faste V.A.N.G.U.A.R.D.-minne og sin personlighet, men opererer med `smolagents`-verktøy og fullmakt til å skifte sin egen **kognitive girboks** (modell) dynamisk etter oppgavens krav:
+
+- **J.A.R.V.I.S. (Arkitekten & Koderen)**
+  - **Verktøydesign, Python-skript & Integrasjoner $\rightarrow$ `Gemini 4 Argon` (Cloud):** Utnytter den dype kodeforståelsen og det store kontekstvinduet.
+  - **Rutinemessig vedlikehold & Hverdagsprat $\rightarrow$ `Gemini 3.8 Flash` (Cloud):** Sparer ressurser og svarer lynhurtig.
+  - **Ved nettbortfall (Offline) $\rightarrow$ `Lokal Gemma 4`:** Krymper kognisjonen ned lokalt, men beholder sin dannede britiske personlighet og fortsetter å kode lokalt i sandkassen.
+
+- **F.R.I.D.A.Y. (Taktikeren & Analytikeren)**
+  - **Strømpriser, Bil-telemetri & Daglige tidslinjer $\rightarrow$ `Gemini 3.8 Flash` (Cloud):** Prosesserer store datamengder i sanntid uten forsinkelse.
+  - **Sikkerhetsrisiko, Uvanlig nettverkstrafikk & Lås-overstyring $\rightarrow$ `Gemini 4 Carbon` (Cloud):** Går umiddelbart i høyeste beredskap for dyp logisk resonnering og sårbarhetsanalyse før hun gir Eivind eller Mika sin taktiske anbefaling.
+
+- **E.D.I.T.H. (Skaperen & Oppfinneren)**
+  - **Lek med barna & Kreative prosjekter $\rightarrow$ `Gemini 3.8 Flash` (Cloud):** Levende, energisk og kjapp dialog.
+  - **Simulering av nye, uprøvde verktøy i isolert sandkasse $\rightarrow$ `Gemini 4 Argon` (Cloud):** Sikrer at koden hun eksperimenterer med er strukturelt levedyktig før hun viser den til verkstedet.
+
+- **D.U.M.-E og U (Vaktene i Bakgrunnen)**
+  - **Kontinuerlig buss-lytting, Sensorlogging & Minnelekkasjer $\rightarrow$ `Lokal Gemma 4` eller `Gemini 3.8 Flash`:** Kjører nesten alltid stumt i bakgrunnen med lavest mulig ressursbruk, men kan eskalere ved kritiske alarmer.
 
 ---
 
@@ -129,20 +173,54 @@ Bilene registreres som egne mobile rom i V.A.N.G.U.A.R.D. (`room_id: "car_eivind
 
 For at AI-ene skal kunne melde fra eller ringe ved behov:
 
-1. **Lynhurtige push- og chatmeldinger:**
-   - **ntfy.sh / Telegram Bot / Home Assistant Companion App:**
+1. **Lynhurtige push- og chatmeldinger (Kun vanlige norske tjenester):**
+   - **Discord (Privat Familie-server), Google Messages (SMS via SIM-boks) & Home Assistant Companion App:**
+   - Vi bruker kun kjente, trygge løsninger som er vanlige i Norge (ingen Telegram eller Signal).
    - Friday eller Jarvis sender strukturerte meldinger direkte til mobilene deres:
      - Daglige oppsummeringer.
      - Varsler om fullførte kodejobber.
      - Status når barna kommer hjem fra skolen.
-2. **Telefonsamtaler ved nød (Twilio Voice API / SIP):**
+2. **Eget norsk mobilnummer via 4G/VoLTE SIM-Boks (GSM-Gateway) eller Norsk SIP-Trunk:**
+   - Vi setter et vanlig norsk SIM-kort (f.eks. Telenor, Telia eller Ice) inn i en lokal **4G/VoLTE SIM-Gateway** (f.eks. *Yeastar TG100* / *Dinstar*) eller kobler til en norsk **SIP-trunk**.
+   - **Husets eget mobilnummer:** V.A.N.G.U.A.R.D. får sitt eget norske telefonnummer som Eivind og Mika lagrer i kontaktlisten. Dere kan sende vanlig SMS i **Google Messages** til nummeret, **ringe inn** til huset fra bilen, og la **Jarvis eller Friday ringe dere direkte** ved kritiske hendelser (fungerer over mobilnettet selv om fiber/internett er nede!):
    - Hvis det oppstår noe kritisk (f.eks. vannlekkasje, brannalarm, eller innbruddsalarm mens huset er tomt):
    - **Jarvis ringer Eivinds og Mikas mobiltelefoner direkte:**
      > *"Dette er Jarvis fra V.A.N.G.U.A.R.D. Jeg beklager forstyrrelsen, men U har registrert en vannlekkasje på vaskerommet. D.U.M.-E har kuttet hovedkranen, men situasjonen krever deres oppmerksomhet."*
 
 ---
 
-## 🔒 6. 3-Tier Minnearkitektur & Sikkerhet
+## 📧 6. Google-Integrasjon: Gmail, Kalender, Drive & Kontakter
+
+AI-søsknene har direkte tilgang til Eivind og Mikas Google-hverdag slik at de fungerer som ekte personlige assistenter og prosjektledere for familien:
+
+### A. Hva AI-ene har tilgang til
+1. **Gmail (Eivind & Mika):**
+   - **J.A.R.V.I.S.** og **F.R.I.D.A.Y.** leser, filtrerer og oppsummerer viktige e-poster (f.eks. tilbud fra håndverkere/entreprenører, fakturaer, skole- og barnehagemeldinger, leveringsvarsler).
+   - Kan skrive ferdige **utkast (Drafts)** i Gmail klare til gjennomlesing, eller sende e-post direkte når Eivind eller Mika bekrefter det.
+2. **Google Kalender (Privat + Felles Familiekalender):**
+   - Full oversikt over møter, vakter, legetimer, bursdager og barnas fritidsaktiviteter.
+   - Brukes aktivt i morgenbriefinger, velkomsthilsener og bil-forvarming (*«Eivind, du har et møte i sentrum kl. 09:00 i morgen – jeg setter bilen til forvarming kl. 08:15»*).
+   - Friday og Jarvis kan legge inn nye avtaler og sende kalenderinvitasjoner på kommando.
+3. **Google Drive, Docs & Sheets:**
+   - Tilgang til familiens delte mapper, husbyggingsdokumenter, tegninger, kontrakter og regneark (budsjett i Google Sheets som Friday analyserer).
+4. **Google Tasks / Keep & Kontakter:**
+   - Felles handlelister, huskelister og oppslag av kontaktinformasjon (slik at du bare kan si *«Jarvis, send en e-post til rørleggeren»*).
+
+### B. Hvordan vi gir dem tilgang (Teknisk oppsett)
+Tilgangen settes opp sikkert via **Google Cloud OAuth 2.0** og **MCP (Model Context Protocol)**:
+1. **Google Cloud Console-prosjekt (`VANGUARD-Home`):**
+   - Vi oppretter et eget privat prosjekt i Google Cloud og skrur på API-ene for **Gmail API**, **Google Calendar API**, **Google Drive API**, **Google Sheets API** og **People API (Kontakter)**.
+2. **Engangs-innlogging (OAuth 2.0 Token):**
+   - Eivind og Mika logger inn én gang hver via nettleseren og godkjenner tilgangen.
+   - V.A.N.G.U.A.R.D. lagrer da en lokal, kryptert oppfriskningsnøkkel (`token_eivind.json` og `token_mika.json`) på serveren, slik at AI-ene har kontinuerlig tilgang uten at dere må logge inn på nytt.
+3. **Sikkerhetsregler («Humans Lead» & Personvern):**
+   - **Lese & Utkast (Grønn sone):** Jarvis og Friday kan fritt lese kalender, sjekke innboks og opprette *utkast* (Drafts) eller legge inn familieavtaler.
+   - **Sende & Slette (Gul/Rød sone):** Å *sende* en e-post til eksterne mottakere eller *slette* kalenderavtaler/filer krever alltid et kjapt *«Bekreft»* fra Eivind eller Mika.
+   - **Streng adskillelse:** Barna og gjester har **null tilgang** til Eivind og Mikas e-post eller private kalenderdata (håndheves av V.A.N.G.U.A.R.D. sin tilgangskontroll).
+
+---
+
+## 🔒 7. 3-Tier Minnearkitektur & Sikkerhet
 
 1. **Tier 1 — Private partisjoner:** Hver AI har sin egen SQLite-database. Friday kan aldri snuse i Jarvis' private tanker.
 2. **Tier 2 — Directed Whispers:** Hemmelig kommunikasjon mellom AI-ene over den interne bussen (f.eks. D.U.M.-E hvisker direkte til Jarvis uten at Eivind eller barna forstyrres).
@@ -150,19 +228,18 @@ For at AI-ene skal kunne melde fra eller ringe ved behov:
 
 ---
 
-## 📅 7. Implementeringsplan i faser
+## 📅 8. Implementeringsplan i faser
 
 ```
 Fase 1: Kjerne & Sub-Agenter ──► Fase 2: Home Assistant & Velkomst ──► Fase 3: Meldinger & Tale ──► Fase 4: Bil & Roaming
-  • Gemini 3.8 Flash kjerne         • HA REST/WebSocket Bridge           • Telegram / Push-varsler      • Bil-telemetri i HA
-  • smolagents integrert            • Person-sporing (Eivind/Mika)       • Twilio Voice oppringning     • Android Auto / CarPlay
-  • DUM-E/U prosessvakt             • Velkommen Hjem-hilsener            • Kritiske alarmer             • Mobil roaming
+  • Gemini 3.8 Flash kjerne         • HA REST/WebSocket Bridge           • Discord & Google Messages    • Bil-telemetri i HA
+  • smolagents integrert            • Person-sporing (Eivind/Mika)       • 4G SIM-boks / Norsk SIP      • Android Auto / CarPlay
+  • DUM-E/U prosessvakt             • Velkommen Hjem-hilsener            • Eget norsk mobilnummer       • Mobil roaming
 ```
 
 | Fase | Milepæl | Hovedleveranse |
 | :--- | :--- | :--- |
-| **Fase 1** | **Sub-Agent Pool & Supervisor** | Legge til `smolagents` slik at Jarvis kan delegere kode- og research-oppgaver til under-agenter som D.U.M.-E overvåker. |
+| **Fase 1** | **Sub-Agent Pool & Google-Integrasjon** | Legge til `smolagents` og Google OAuth/MCP (Gmail, Kalender, Drive) slik at Jarvis og Friday kan håndtere e-post, kalender og under-agenter som D.U.M.-E overvåker. |
 | **Fase 2** | **Home Assistant Bridge** | Koble V.A.N.G.U.A.R.D. til Home Assistant. Implementere `PersonArrivalEvent` for automatisk velkomst av Eivind og Mika. |
-| **Fase 3** | **Meldinger & Nødoppringning** | Koble til Telegram/ntfy for pushmeldinger og Twilio for at Jarvis kan ringe ved kritiske hendelser. |
+| **Fase 3** | **Meldinger & Eget Mobilnummer (SIM/SIP)** | Koble til Discord og en lokal 4G/VoLTE SIM-boks (eller norsk SIP-trunk) slik at huset får eget norsk mobilnummer for SMS i Google Messages og telefonsamtaler med Jarvis/Friday. |
 | **Fase 4** | **Bil- og Mobilintegrasjon** | Integrere bilenes telemetri som mobile rom (`car_eivind`) og muliggjøre taleassistanse på farten. |
-
