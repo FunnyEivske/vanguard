@@ -11,7 +11,7 @@
 ```
                         [ Eivind & Mika ]
                                 │
-         (Open WebUI / Discord / Google Messages SMS / Eget SIM-nr)
+         (Open WebUI / Google Chat / Discord / 3 Egne Mobilnumre)
                                 │
                     ┌───────────┴───────────┐
                     │   V.A.N.G.U.A.R.D.    │  <- Nøytralt substrat (FastAPI / Buss / Minne)
@@ -115,11 +115,11 @@ Siden det fysiske huset ikke er bygget ennå, erstattes rom-høyttalere og veggs
         ┌───────────────────┼───────────────────┐
         ▼                   ▼                   ▼
  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐
- │ Open WebUI   │    │ Discord      │    │ Google Msgs  │
- │ (Hovedflate) │    │ Familie-srv  │    │ SIM-Boks/SMS │
- │ • Chat & Tale│    │ • "Rom"-     │    │ • Push-to-   │
- │ • PWA på tlf │    │   kanaler    │    │   Talk / Mic │
- │ • Dashbord   │    │ • Mobil-push │    │ • Simulator  │
+ │ Open WebUI   │    │ Google Chat  │    │ 3 Egne SIM/  │
+ │ (Hovedflate) │    │ & Discord    │    │ SIP-Numre    │
+ │ • Chat & Tale│    │ • Familierom │    │ • Jarvis nr  │
+ │ • PWA på tlf │    │ • Eget navn/ │    │ • Friday nr  │
+ │ • Dashbord   │    │   avatar     │    │ • Edith nr   │
  └──────────────┘    └──────────────┘    └──────────────┘
 ```
 
@@ -128,23 +128,30 @@ Siden det fysiske huset ikke er bygget ennå, erstattes rom-høyttalere og veggs
 - **Slik oppleves det:** Eivind og Mika åpner Open WebUI i nettleseren eller som app (PWA) på mobilen. Dere snakker i **én felles V.A.N.G.U.A.R.D.-strøm** (eller velger et rom), og V.A.N.G.U.A.R.D. sin *Floor Control* bestemmer automatisk hvem av søsknene (Jarvis, Friday, Edith, DUM-E eller U) som tar ordet – akkurat som i et ekte rom!
 - **Innebygd Tale (Voice Call):** Open WebUI har en egen **«Call»-knapp (telefonrør)** på mobil og PC, slik at dere kan snakke høyt med Jarvis og Friday håndfritt allerede nå.
 
-### B. Privat Familie-Discord («Virtuelle Rom») & Google Messages (Eget Norsk SIM-Nummer)
+### B. Google Chat (Familiegruppe / Spaces) & Privat Familie-Discord – Hver AI med sitt eget navn!
 Vi bruker **kun kjente og trygge tjenester som er vanlige i Norge** (ingen Telegram eller Signal):
-1. **Privat Familie-Discord (Digitale rom på PC og Mobil):**
-   Før huset har fysiske rom, lager vi **digitale rom** som kanaler (tekst + talekanaler) i en privat familie-Discord:
+1. **Google Chat-gruppe («Familien & V.A.N.G.U.A.R.D.») + Direktemeldinger:**
+   - Siden dere allerede bruker Google til mail og kalender, oppretter vi et felles **Space (gruppe) i Google Chat** der Eivind, Mika, barna og alle 5 AI-ene er med.
+   - **Skriver med eget navn og profilbilde:** **J.A.R.V.I.S.**, **F.R.I.D.A.Y.**, **E.D.I.T.H.**, **D.U.M.-E** og **U** har hver sin egen identitet/bot-konto slik at det tydelig står hvem som skriver i gruppen, og dere kan også chatte 1-til-1 med hver enkelt av dem.
+2. **Privat Familie-Discord (Digitale rom med tekst og talekanaler):**
+   Før huset har fysiske rom, kan vi også ha **digitale rom** som kanaler i en privat familie-Discord der hver AI skriver under sitt eget navn:
 - `#stue-felles` (`room_id: "living_room"`) – Her er både Eivind, Mika og alle AI-ene til stede.
 - `#kontor-jarvis` (`room_id: "office"`) – Arbeidsrom for koding, arkitektur og systemoppgaver.
 - `#planlegging-friday` (`room_id: "tactical"`) – Husbyggingsplaner, økonomi, kalender og logistikk.
 - `#lekerom-edith` (`room_id: "playroom"`) – Trygg sandkasse for barna og kreative prosjekter.
 - `#maskinrom-dume-u` (`room_id: "workshop"`) – Stille loggkanal hvor **U** poster statuskort og **D.U.M.-E** varsler hvis en bakgrunnsprosess henger.
 
-2. **Google Messages (SMS) & Telefonsamtaler via 4G/VoLTE SIM-Boks eller Norsk SIP-Trunk:**
-   - Vi setter et vanlig norsk SIM-kort (f.eks. fra Telenor, Telia eller Ice) inn i en lokal **4G/VoLTE SIM-Gateway** (en liten boks der du putter inn SIM-kortet) eller kobler til en norsk **SIP-trunk**.
-   - **Eget norsk mobilnummer:** V.A.N.G.U.A.R.D. får sitt eget norske telefonnummer som du og Mika lagrer i kontaktlisten på mobilen (f.eks. under navnet *«V.A.N.G.U.A.R.D. / Jarvis»*).
-   - **Google Messages:** Dere kan sende og motta helt vanlige tekstmeldinger med Jarvis og Friday rett i **Google Messages** på telefonen!
-   - **Ringe ut og inn:** Jarvis eller Friday kan **ringe dere** på vanlig mobilnett ved viktige beskjeder eller alarmer, og dere kan også ringe opp nummeret deres når dere f.eks. kjører bil.
+### C. Individuelle Telefonnumre & Kontakter for Jarvis, Friday og Edith (Ringe til Eivind, Mika og Barna)
+I stedet for at huset bare har ett felles nummer, får **Jarvis, Friday og Edith hvert sitt eget norske telefonnummer**:
+- **Teknisk løsning (Fler-SIM 4G/VoLTE-boks eller Norsk SIP-Trunk):**
+  Vi bruker en **4-ports 4G/VoLTE SIM-Gateway** (en boks der vi setter inn 3 norske SIM-kort, f.eks. *Yeastar TG400* / *Dinstar*) eller en **norsk SIP-trunk med 3 direktenumre (DID)**.
+- **Tre egne kontakter på telefonene til Eivind, Mika og barna:**
+  1. 📞 **J.A.R.V.I.S.** *(Eget norsk nummer)* — Kan ringe Eivind, Mika eller barna separat om viktige hendelser, sikkerhet eller oppgaver.
+  2. 📞 **F.R.I.D.A.Y.** *(Eget norsk nummer)* — Kan ringe Mika, Eivind eller barna separat om kalender, logistikk, bil eller økonomi.
+  3. 📞 **E.D.I.T.H.** *(Eget norsk nummer)* — Kan ringe barna (f.eks. vekking, middagsbeskjed, leksehjelp eller morsomme påfunn) samt Eivind og Mika!
+- **Både utgående og inngående samtaler:** Når det ringer, ser dere med én gang på skjermen hvem av de tre som ringer – og ringer du, Mika eller barna opp et av numrene, er det alltid akkurat den AI-en som tar telefonen!
 
-### C. Digital «Velkommen Hjem» (Pålogging / Sesjonsstart)
+### D. Digital «Velkommen Hjem» (Pålogging / Sesjonsstart)
 I stedet for fysisk dørlås og GPS i huset, utløses velkomstsystemet når Eivind, Mika eller barna **åpner appen, logger på PC-en eller starter en ny samtale etter fravær**:
 - **Når Eivind kobler seg på:**
   - **Høyest sjanse:** **J.A.R.V.I.S.** (~65%) – *"God ettermiddag, Eivind. Arbeidsmiljøet er klart, og sub-agentene har fullført nattens oppdrag."*
@@ -233,6 +240,6 @@ Steg 1: FastAPI & Open WebUI ──► Steg 2: Google (Mail/Kalender) ──► 
 | :--- | :--- | :--- |
 | **Steg 1** | **V.A.N.G.U.A.R.D. API-Bro & Open WebUI** | Lage en `FastAPI`-server som lar Open WebUI (på PC og mobil) snakke direkte med V.A.N.G.U.A.R.D.-kjernen med både tekst og tale. |
 | **Steg 2** | **Google-Integrasjon (Mail, Kalender, Drive)** | Koble på Gmail, Google Kalender, Drive og Sheets via OAuth 2.0 / MCP for Eivind og Mika, med «Humans Lead»-bekreftelse før e-post sendes. |
-| **Steg 3** | **Discord-Rom, Eget SIM-Nummer & Sub-Agenter** | Sette opp privat Familie-Discord (`#stue`, `#verksted`, `#taktikk`), 4G SIM-boks / SIP-trunk for Google Messages/oppringning, og `smolagents` overvåket av D.U.M.-E og U. |
+| **Steg 3** | **Google Chat, Discord & 3 Egne Mobilnumre** | Sette opp familiegruppe i Google Chat og Discord (der hver AI skriver med eget navn), 4G SIM-boks/SIP-trunk med **3 egne norske numre** (Jarvis, Friday, Edith), og `smolagents` overvåket av D.U.M.-E og U. |
 | **Steg 4** | **Digital Tvilling av Huset** | Simulere sensorer (vannlekkasje, dørlås, lys) i kode slik at alt er ferdig testet til dagen dere flytter inn! |
 

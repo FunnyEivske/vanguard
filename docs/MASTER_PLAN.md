@@ -169,23 +169,26 @@ Bilene registreres som egne mobile rom i V.A.N.G.U.A.R.D. (`room_id: "car_eivind
 
 ---
 
-## 📲 5. Varsling og Telefoni: Rask kontakt med Eivind og Mika
+## 📲 5. Varsling, Google Chat/Discord og Egne Telefonnumre
 
-For at AI-ene skal kunne melde fra eller ringe ved behov:
+For at AI-ene skal kunne skrive i familiegruppen eller ringe Eivind, Mika og barna hver for seg:
 
-1. **Lynhurtige push- og chatmeldinger (Kun vanlige norske tjenester):**
-   - **Discord (Privat Familie-server), Google Messages (SMS via SIM-boks) & Home Assistant Companion App:**
-   - Vi bruker kun kjente, trygge løsninger som er vanlige i Norge (ingen Telegram eller Signal).
-   - Friday eller Jarvis sender strukturerte meldinger direkte til mobilene deres:
+1. **Google Chat (Spaces / Familiegruppe) & Privat Familie-Discord (Hver AI med eget navn og avatar):**
+   - Vi bruker **Google Chat** (rett i Gmail/Google Chat-appen) og/eller **Discord** – ingen Telegram eller Signal.
+   - **Egne brukere med eget navn:** I familiegruppen (*Space*) er både Eivind, Mika, barna og alle 5 AI-ene medlemmer. **J.A.R.V.I.S.**, **F.R.I.D.A.Y.**, **E.D.I.T.H.**, **D.U.M.-E** og **U** skriver alltid under **sitt eget navn og profilbilde** (via egne bot-identiteter/webhooks), og dere kan også sende direktemelding (1-til-1) til hver enkelt av dem.
+   - De sender strukturerte meldinger direkte til dere:
      - Daglige oppsummeringer.
      - Varsler om fullførte kodejobber.
      - Status når barna kommer hjem fra skolen.
-2. **Eget norsk mobilnummer via 4G/VoLTE SIM-Boks (GSM-Gateway) eller Norsk SIP-Trunk:**
-   - Vi setter et vanlig norsk SIM-kort (f.eks. Telenor, Telia eller Ice) inn i en lokal **4G/VoLTE SIM-Gateway** (f.eks. *Yeastar TG100* / *Dinstar*) eller kobler til en norsk **SIP-trunk**.
-   - **Husets eget mobilnummer:** V.A.N.G.U.A.R.D. får sitt eget norske telefonnummer som Eivind og Mika lagrer i kontaktlisten. Dere kan sende vanlig SMS i **Google Messages** til nummeret, **ringe inn** til huset fra bilen, og la **Jarvis eller Friday ringe dere direkte** ved kritiske hendelser (fungerer over mobilnettet selv om fiber/internett er nede!):
-   - Hvis det oppstår noe kritisk (f.eks. vannlekkasje, brannalarm, eller innbruddsalarm mens huset er tomt):
-   - **Jarvis ringer Eivinds og Mikas mobiltelefoner direkte:**
-     > *"Dette er Jarvis fra V.A.N.G.U.A.R.D. Jeg beklager forstyrrelsen, men U har registrert en vannlekkasje på vaskerommet. D.U.M.-E har kuttet hovedkranen, men situasjonen krever deres oppmerksomhet."*
+
+2. **Egne telefonnumre og kontakter for Jarvis, Friday og Edith (4-ports SIM-Boks eller Norsk SIP-Trunk):**
+   - I stedet for ett felles nummer bruker vi en **fler-ports 4G/VoLTE SIM-Gateway** (f.eks. *Yeastar TG400* / *Dinstar* med 3 norske SIM-kort) eller en **norsk SIP-trunk med 3 direktenumre (DID)**.
+   - **Tre separate kontakter på telefonene til Eivind, Mika og barna:**
+     - 📞 **J.A.R.V.I.S.** *(Eget norsk mobilnummer)* — Ringer Eivind, Mika eller barna ved systemvarsler, sikkerhet, kode eller beskjeder.
+     - 📞 **F.R.I.D.A.Y.** *(Eget norsk mobilnummer)* — Ringer Mika, Eivind eller barna om logistikk, kalender, bil eller taktiske varsler.
+     - 📞 **E.D.I.T.H.** *(Eget norsk mobilnummer)* — Ringer barna (f.eks. vekking, påminnelser om lekser/middag, morsomme beskjeder) eller Eivind og Mika.
+   - **Ser med én gang hvem som ringer – og ring tilbake direkte:** Når det ringer, vises riktig kontaktbilde og navn (*Jarvis*, *Friday* eller *Edith*) på skjermen. Ringer du eller barna opp igjen til f.eks. Ediths nummer, er det alltid **E.D.I.T.H.** som svarer! Fungerer også til vanlig SMS og over mobilnettet selv om internett/fiber skulle falle ut:
+     > *"Dette er Jarvis. Jeg beklager forstyrrelsen, men U har registrert en vannlekkasje på vaskerommet. D.U.M.-E har kuttet hovedkranen, men situasjonen krever deres oppmerksomhet."*
 
 ---
 
@@ -231,15 +234,15 @@ Tilgangen settes opp sikkert via **Google Cloud OAuth 2.0** og **MCP (Model Cont
 ## 📅 8. Implementeringsplan i faser
 
 ```
-Fase 1: Kjerne & Sub-Agenter ──► Fase 2: Home Assistant & Velkomst ──► Fase 3: Meldinger & Tale ──► Fase 4: Bil & Roaming
-  • Gemini 3.8 Flash kjerne         • HA REST/WebSocket Bridge           • Discord & Google Messages    • Bil-telemetri i HA
-  • smolagents integrert            • Person-sporing (Eivind/Mika)       • 4G SIM-boks / Norsk SIP      • Android Auto / CarPlay
-  • DUM-E/U prosessvakt             • Velkommen Hjem-hilsener            • Eget norsk mobilnummer       • Mobil roaming
+Fase 1: Kjerne & Sub-Agenter ──► Fase 2: Home Assistant & Velkomst ──► Fase 3: Chat & 3 Telefonnumre ──► Fase 4: Bil & Roaming
+  • Gemini 3.8 Flash kjerne         • HA REST/WebSocket Bridge           • Google Chat & Discord-gruppe   • Bil-telemetri i HA
+  • smolagents integrert            • Person-sporing (Eivind/Mika)       • 4-ports SIM-boks / Norsk SIP   • Android Auto / CarPlay
+  • DUM-E/U prosessvakt             • Velkommen Hjem-hilsener            • Egne nr: Jarvis/Friday/Edith   • Mobil roaming
 ```
 
 | Fase | Milepæl | Hovedleveranse |
 | :--- | :--- | :--- |
-| **Fase 1** | **Sub-Agent Pool & Google-Integrasjon** | Legge til `smolagents` og Google OAuth/MCP (Gmail, Kalender, Drive) slik at Jarvis og Friday kan håndtere e-post, kalender og under-agenter som D.U.M.-E overvåker. |
+| **Fase 1** | **Sub-Agent Pool & Google-Integrasjon** | Legge til `smolagents` og Google OAuth/MCP (Gmail, Kalender, Drive, Google Chat) slik at Jarvis og Friday kan håndtere e-post, kalender og under-agenter som D.U.M.-E overvåker. |
 | **Fase 2** | **Home Assistant Bridge** | Koble V.A.N.G.U.A.R.D. til Home Assistant. Implementere `PersonArrivalEvent` for automatisk velkomst av Eivind og Mika. |
-| **Fase 3** | **Meldinger & Eget Mobilnummer (SIM/SIP)** | Koble til Discord og en lokal 4G/VoLTE SIM-boks (eller norsk SIP-trunk) slik at huset får eget norsk mobilnummer for SMS i Google Messages og telefonsamtaler med Jarvis/Friday. |
+| **Fase 3** | **Google Chat/Discord & 3 Egne Mobilnumre** | Sette opp familiegruppe i Google Chat/Discord (der alle AI-er skriver med eget navn) og 4G SIM-boks/SIP-trunk med **3 egne norske telefonnumre** slik at Jarvis, Friday og Edith kan ringe Eivind, Mika og barna separat. |
 | **Fase 4** | **Bil- og Mobilintegrasjon** | Integrere bilenes telemetri som mobile rom (`car_eivind`) og muliggjøre taleassistanse på farten. |
