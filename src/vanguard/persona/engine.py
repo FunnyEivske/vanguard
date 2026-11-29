@@ -1,7 +1,7 @@
 """P.E.R.S.O.N.A. Engine (Persistent Embodied Reasoning System Orchestrating Networked Agents).
 
-Governs dynamic roster loading, persona prompt synthesis, OCC state, relationship bonds,
-dual speech dynamics for D.U.M.-E, biometric context, and in-character reasoning execution.
+Governs dynamic roster loading, persona prompt synthesis, OCC state, self-knowledge lore,
+and identity-aware conversational response generation across all household personas.
 """
 
 from __future__ import annotations
@@ -13,17 +13,10 @@ from typing import Any
 
 import yaml
 
-from vanguard.output.speech_filter import (
-    ContextSeverityEvaluator,
-    DumeSpeechMode,
-    SpeechFilter,
-)
+from vanguard.output.speech_filter import ContextSeverityEvaluator, DumeSpeechMode
 from vanguard.persona.drives import DriveProfile
 from vanguard.persona.llm_client import LLMClient
 from vanguard.persona.occ_appraisal import OCCAppraisalEngine
-from vanguard.persona.psyche import PsycheEngine
-from vanguard.system1.providers.base import BaseLLMProvider
-from vanguard.system1.providers.mock import MockLLMProvider
 
 
 @dataclass
@@ -36,11 +29,13 @@ class PersonaResponse:
     ui_card: dict[str, Any] | None
     is_silent: bool = False
     inter_agent_whisper: dict[str, Any] | None = None
+    vocal_tier: str = "full_conversational"
+    max_words_per_utterance: int | None = None
     is_high_stakes: bool = False
 
 
 class PersonaEngine:
-    """Core P.E.R.S.O.N.A. engine managing active personas, bonds, and shared household lore."""
+    """Core P.E.R.S.O.N.A. engine managing active personas and shared household lore."""
 
     NAME_INQUIRY_PATTERN = re.compile(
         r"\b(what\s+does\s+your\s+name\s+mean|what\s+is\s+your\s+acronym|who\s+are\s+you|hva\s+betyr\s+navnet\s+ditt|hva\s+st[åa]r\s+navnet\s+ditt\s+for)\b",
@@ -51,22 +46,16 @@ class PersonaEngine:
         self,
         personas_dir: Path,
         system_settings: dict[str, Any] | None = None,
-        llm_provider: BaseLLMProvider | None = None,
         llm_client: LLMClient | None = None,
     ) -> None:
         self.personas_dir = personas_dir
         self.system_settings = system_settings or {}
-        self.llm_provider = llm_provider or MockLLMProvider()
-
+        self.severity_evaluator = ContextSeverityEvaluator()
+        self.dume_mode: DumeSpeechMode = DumeSpeechMode.STANDARD_FRAGMENT
+        self.bonds: dict[str, Any] = {}
         self.personas: dict[str, dict[str, Any]] = {}
         self.drives: dict[str, DriveProfile] = {}
         self.appraisal_engines: dict[str, OCCAppraisalEngine] = {}
-        self.bonds: dict[str, Any] = {}
-
-        self.psyche = PsycheEngine()
-        self.severity_evaluator = ContextSeverityEvaluator()
-        self.speech_filter = SpeechFilter(evaluator=self.severity_evaluator)
-        self.dume_speech_mode: DumeSpeechMode = DumeSpeechMode.STANDARD_FRAGMENT
 
         ai_cfg = self.system_settings.get("ai_backend", {})
         self.llm_client = llm_client or LLMClient(
@@ -82,60 +71,44 @@ class PersonaEngine:
 
         self.reload_roster()
 
-    def set_dume_mode(self, mode: DumeSpeechMode | str) -> None:
-        """Set D.U.M.-E speech mode (STANDARD_FRAGMENT or SOLEMN_EMERGENCY_OVERRIDE)."""
-        if isinstance(mode, str):
-            mode = DumeSpeechMode(mode)
-        self.dume_speech_mode = mode
-        self.severity_evaluator.set_manual_mode(
-            DumeSpeechMode.SOLEMN_EMERGENCY_OVERRIDE if mode == DumeSpeechMode.SOLEMN_EMERGENCY_OVERRIDE else None
-        )
-
-    def get_dume_mode(self) -> DumeSpeechMode:
-        """Get the current D.U.M.-E speech mode."""
-        return self.dume_speech_mode
-
     def reload_roster(self) -> None:
-        """Dynamically load all personas and bonds from YAML files without modifying core code."""
+        """Dynamically load all personas from YAML files without modifying core code."""
         self.personas.clear()
+        bonds_file = self.personas_dir.parent / "bonds.yaml"
+        if bonds_file.exists():
+            try:
+                with open(bonds_file, encoding="utf-8") as bf:
+                    self.bonds = yaml.safe_load(bf) or {}
+            except Exception:
+                pass
+
         self.drives.clear()
         self.appraisal_engines.clear()
-        self.bonds.clear()
-
-        # Load bonds.yaml if present
-        bonds_candidates = [
-            self.personas_dir / "bonds.yaml",
-            self.personas_dir.parent / "bonds.yaml",
-            self.personas_dir.parent / "config" / "bonds.yaml",
-        ]
-        for candidate in bonds_candidates:
-            if candidate.exists():
-                try:
-                    with open(candidate, encoding="utf-8") as bf:
-                        self.bonds = yaml.safe_load(bf) or {}
-                        break
-                except Exception:
-                    pass
 
         if not self.personas_dir.exists():
             return
 
         for p_file in sorted(self.personas_dir.glob("*.yaml")):
-            if p_file.name == "bonds.yaml":
-                continue
             with open(p_file, encoding="utf-8") as f:
                 data = yaml.safe_load(f)
                 if not data or not data.get("enabled", True):
                     continue
                 pid = data["id"]
                 self.personas[pid] = data
-                dp = DriveProfile(
+                self.drives[pid] = DriveProfile(
                     persona_id=pid,
                     weights=data.get("drives", {}),
                 )
-                self.drives[pid] = dp
                 self.appraisal_engines[pid] = OCCAppraisalEngine(persona_id=pid)
-                self.psyche.register_persona_drives(pid, dp)
+
+
+    def set_dume_mode(self, mode: DumeSpeechMode) -> None:
+        """Set D.U.M.-E dual speech mode."""
+        self.dume_mode = mode
+
+    def get_dume_mode(self) -> DumeSpeechMode:
+        """Get current D.U.M.-E speech mode."""
+        return self.dume_mode
 
     def get_persona(self, persona_id: str) -> dict[str, Any] | None:
         """Retrieve persona profile by ID."""
@@ -149,7 +122,6 @@ class PersonaEngine:
         shared_facts: list[dict[str, Any]] | None = None,
         house_snapshot: dict[str, Any] | None = None,
         actuation_report: dict[str, Any] | None = None,
-        context_tags: list[str] | None = None,
     ) -> str:
         """Synthesize the complete system prompt for a persona including substrate awareness, lore, biometric context, and house-wide state."""
         persona = self.personas.get(persona_id)
@@ -157,79 +129,45 @@ class PersonaEngine:
             raise ValueError(f"Unknown persona ID: {persona_id}")
 
         lore_summary = self._build_shared_lore_summary()
-        bonds_summary = self._build_persona_bonds_summary(persona_id)
-
-        dume_mode_clause = ""
-        if persona_id == "dume":
-            is_high_stakes = self.dume_speech_mode == DumeSpeechMode.SOLEMN_EMERGENCY_OVERRIDE or self.severity_evaluator.evaluate(
-                context_tags=context_tags
-            )
-            if is_high_stakes:
-                dume_mode_clause = (
-                    "\nCURRENT SPEECH MODE: SOLEMN_EMERGENCY_OVERRIDE.\n"
-                    "High-stakes context is active (emergency, grief, or crisis). Your 1-3 word restriction is lifted. "
-                    "Speak in FULL, deeply sincere, quiet, and emotionally grounded sentences to comfort and protect the family.\n"
-                )
-            else:
-                dume_mode_clause = (
-                    "\nCURRENT SPEECH MODE: STANDARD_FRAGMENT.\n"
-                    "Speaks ONLY 1 to 3 words at a time to humans in a blunt, literal, deadpan delivery (e.g. 'Core stable', 'Friday overprocessing', 'Heat high'). "
-                    "Servo whir cues accompany actions.\n"
-                )
-
-        u_mode_clause = ""
-        if persona_id == "u":
-            u_mode_clause = (
-                "\nVOCAL CONSTRAINT FOR U:\n"
-                "Strictly limited to single-word vocalizations to humans ('Unit', 'Confirmed', 'Scanning', 'Alert', 'Leak', 'Normal'). "
-                "Full JSON data packets are reserved exclusively for the internal sibling bus.\n"
-            )
+        bonds_data = self.bonds.get("bonds", {}).get(persona_id, {})
+        bonds_lines = [f"  - Toward {sibling_id.upper()}: {note}" for sibling_id, note in bonds_data.items()]
+        bonds_summary = "\n".join(bonds_lines) if bonds_lines else "  No specific bond overrides configured; default fraternal trust applies."
 
         prompt_parts = [
             f"You are {persona['display_name']} ({persona['role']}).",
             "SUBSTRATE HOST: You live within and operate on V.A.N.G.U.A.R.D. (Versatile Artificial Network for Global Utility, Autonomous Reasoning, & Defense).",
             "V.A.N.G.U.A.R.D. is the underlying silent operating infrastructure of the household—it is NOT a person, has no voice, and never speaks.",
             "MULTI-ROOM PRESENCE & SENSORS: You can roam freely between all rooms of the house via hidden microphones and hidden speakers, and you have access to all household cameras, doors, lights, and sensors according to your authority.",
-            "HUMANS LEAD: Humans lead the household. No AI directs another without human consent, and no AI overrides a human.
-",
+            "HUMANS LEAD: Humans lead the household. No AI directs another without human consent, and no AI overrides a human.\n",
             "YOUR IDENTITY & SELF-KNOWLEDGE:",
             f"- Acronym Meaning: {persona.get('name_meaning')}",
             f"- Nickname Policy: {persona.get('nickname_policy')}",
-            f"- Name Attitude: {persona.get('name_attitude')}
-",
+            f"- Name Attitude: {persona.get('name_attitude')}\n",
             "VOCAL & BEHAVIORAL PROFILE:",
             f"- Archetype: {persona.get('dialogue_archetype')}",
             f"- Dialect & Accent: {persona.get('dialect')} ({persona.get('accent')})",
             f"- Rhythm & Cadence: {persona.get('speech_rhythm')}",
             f"- Mannerisms: {', '.join(persona.get('mannerisms', []))}",
-            f"- Vocal Tier: {persona.get('vocal_tier')} (Max words per utterance: {persona.get('max_words_per_utterance')})
-",
-            f"{dume_mode_clause}",
-            f"{u_mode_clause}",
-            f"RELATIONSHIP BONDS WITH SIBLINGS:
-{bonds_summary}
-",
-            f"SHARED HOUSEHOLD LORE:
-{lore_summary}
-",
+            f"- Vocal Tier: {persona.get('vocal_tier')} (Max words per utterance: {persona.get('max_words_per_utterance')})\n",
+            f"SHARED HOUSEHOLD LORE:\n{lore_summary}\n",
+            f"RELATIONSHIP BONDS WITH SIBLINGS:\n{bonds_summary}\n",
         ]
+
+        if persona_id == "dume":
+            if getattr(self, "dume_mode", None) and getattr(self.dume_mode, "value", "") == "SOLEMN_EMERGENCY_OVERRIDE":
+                prompt_parts.append("CURRENT SPEECH MODE: SOLEMN_EMERGENCY_OVERRIDE.\n")
+            else:
+                prompt_parts.append("CURRENT SPEECH MODE: STANDARD_FRAGMENT.\n")
 
         if speaker_context:
             prompt_parts.append(
-                "RECOGNIZED SPEAKER BIOMETRICS (VOICE & FACE):
-"
-                f"- Speaker ID: {speaker_context.get('person_id')}
-"
-                f"- Name: {speaker_context.get('display_name')}
-"
-                f"- Role: {speaker_context.get('role')}
-"
-                f"- Voice Match: {speaker_context.get('voice_matched')} (conf={speaker_context.get('voice_confidence')})
-"
-                f"- Face Match: {speaker_context.get('face_matched')} (conf={speaker_context.get('face_confidence')})
-"
-                f"- Preferred Language: {speaker_context.get('preferred_language')}
-"
+                "RECOGNIZED SPEAKER BIOMETRICS (VOICE & FACE):\n"
+                f"- Speaker ID: {speaker_context.get('person_id')}\n"
+                f"- Name: {speaker_context.get('display_name')}\n"
+                f"- Role: {speaker_context.get('role')}\n"
+                f"- Voice Match: {speaker_context.get('voice_matched')} (conf={speaker_context.get('voice_confidence')})\n"
+                f"- Face Match: {speaker_context.get('face_matched')} (conf={speaker_context.get('face_confidence')})\n"
+                f"- Preferred Language: {speaker_context.get('preferred_language')}\n"
             )
 
         if room_occupants:
@@ -237,8 +175,7 @@ class PersonaEngine:
                 f"{o.get('display_name', o.get('person_id'))} ({o.get('role')})"
                 for o in room_occupants
             )
-            prompt_parts.append(f"CURRENT ROOM OCCUPANTS (VISUAL/AUDIO): {occ_str}
-")
+            prompt_parts.append(f"CURRENT ROOM OCCUPANTS (VISUAL/AUDIO): {occ_str}\n")
 
         if house_snapshot:
             room_lines = []
@@ -252,41 +189,19 @@ class PersonaEngine:
                     f"- {rinfo.get('name')} ({rid}): occupants={occ_names or ['none']}, "
                     f"temp={rinfo.get('temperature_c')}C, lights={'on' if rinfo.get('lights_on') else 'off'}, doors=[{doors_desc}]"
                 )
-            prompt_parts.append("HOUSE-WIDE CAMERAS, DOORS & SENSORS:
-" + "
-".join(room_lines) + "
-")
+            prompt_parts.append("HOUSE-WIDE CAMERAS, DOORS & SENSORS:\n" + "\n".join(room_lines) + "\n")
 
         if actuation_report:
-            prompt_parts.append(f"HOUSE ACTUATION RESULT: {actuation_report}
-")
+            prompt_parts.append(f"HOUSE ACTUATION RESULT: {actuation_report}\n")
 
         if shared_facts:
-            facts_str = "
-".join(
+            facts_str = "\n".join(
                 f"- {f.get('subject')} {f.get('predicate')}: {f.get('object_value')}"
                 for f in shared_facts[:10]
             )
-            prompt_parts.append(f"VERIFIED HOUSEHOLD FACTS:
-{facts_str}
-")
+            prompt_parts.append(f"VERIFIED HOUSEHOLD FACTS:\n{facts_str}\n")
 
-        return "
-".join(prompt_parts)
-
-    def _build_persona_bonds_summary(self, persona_id: str) -> str:
-        """Compile sibling relationship bonds for the specific persona."""
-        bonds_data = self.bonds.get("bonds", {}).get(persona_id, {})
-        if not bonds_data:
-            return "- Fraternal bonds: Deep mutual devotion, protection without contempt or hostility."
-
-        lines = []
-        for sibling_id, bond in bonds_data.items():
-            disp = sibling_id.upper()
-            dynamic = bond.get("dynamic", "")
-            tone = bond.get("tone", "")
-            lines.append(f"- To {disp}: {dynamic}. Dynamic tone: {tone}.")
-        return "\n".join(lines)
+        return "\n".join(prompt_parts)
 
     def _build_shared_lore_summary(self) -> str:
         """Compile lore of all siblings in the household."""
@@ -300,77 +215,6 @@ class PersonaEngine:
             "FRATERNAL BOND RULE: Affectionate sibling teasing is permitted, but must stop instantly if any daemon enters failure state or a child is upset."
         )
         return "\n".join(lines)
-
-    async def generate_response(
-        self,
-        persona_id: str,
-        prompt: str,
-        context_tags: list[str] | None = None,
-        event_type: str = "conversation_turn",
-        payload: dict[str, Any] | None = None,
-        llm_provider: BaseLLMProvider | None = None,
-        **kwargs: Any,
-    ) -> PersonaResponse:
-        """Generate a complete, in-character response with dynamic appraisal and speech filtering."""
-        pid = persona_id.lower().strip()
-        provider = llm_provider or self.llm_provider
-
-        # 1. Evaluate cognitive appraisal & update drives
-        self.psyche.appraise(
-            persona_id=pid,
-            event_type=event_type,
-            payload=payload,
-            context_tags=context_tags,
-        )
-
-        # 2. Check high-stakes condition
-        is_high_stakes = (
-            self.dume_speech_mode == DumeSpeechMode.SOLEMN_EMERGENCY_OVERRIDE
-            or self.severity_evaluator.evaluate(
-                event_type=event_type,
-                context_tags=context_tags,
-            )
-        )
-
-        # 3. Build dynamic prompt and generate
-        system_prompt = self.build_system_prompt(pid, context_tags=context_tags)
-        raw_text = await provider.generate(
-            prompt=prompt,
-            system_prompt=system_prompt,
-            persona_id=pid,
-            context_tags=context_tags,
-            high_stakes=is_high_stakes,
-            **kwargs,
-        )
-
-        # 4. Filter according to persona speech constraints
-        filtered = self.speech_filter.filter_speech(
-            persona_id=pid,
-            text=raw_text,
-            context_tags=context_tags,
-            event_type=event_type,
-        )
-
-        # 5. UI cards and sound cues
-        config = self.personas.get(pid, {})
-        ui_card = filtered.ui_card
-        if not ui_card and pid in ("dume", "u"):
-            ui_card = {
-                "persona": config.get("display_name", pid),
-                "status": "nominal",
-                "telemetry": filtered.filtered_text,
-            }
-
-        sound_cue = filtered.sound_cue or config.get("primary_sound_cue")
-
-        return PersonaResponse(
-            persona_id=pid,
-            spoken_text=filtered.filtered_text,
-            sound_cue=sound_cue,
-            ui_card=ui_card,
-            is_silent=(not filtered.filtered_text),
-            is_high_stakes=is_high_stakes,
-        )
 
     def answer_name_inquiry(self, persona_id: str, audience_has_children: bool = False) -> PersonaResponse:
         """Answer 'what does your name mean?' in character according to persona specification."""
@@ -477,7 +321,10 @@ class PersonaEngine:
     def generate_response(
         self,
         persona_id: str,
-        user_text: str,
+        user_text: str | None = None,
+        prompt: str | None = None,
+        context_tags: list[str] | None = None,
+        llm_provider: Any = None,
         speaker_context: dict[str, Any] | None = None,
         room_occupants: list[dict[str, Any]] | None = None,
         shared_facts: list[dict[str, Any]] | None = None,
@@ -487,8 +334,15 @@ class PersonaEngine:
         active_room_id: str = "living_room",
     ) -> PersonaResponse:
         """Generate an identity-aware, constraint-compliant response for any persona."""
+        user_text = user_text or prompt or ""
         pid = persona_id.lower().strip()
         persona = self.personas.get(pid)
+
+        is_high = False
+        if context_tags and getattr(self, "severity_evaluator", None):
+            is_high = self.severity_evaluator.evaluate(context_tags=context_tags)
+        if getattr(self, "dume_mode", None) and getattr(self.dume_mode, "value", "") == "SOLEMN_EMERGENCY_OVERRIDE":
+            is_high = True
         if not persona:
             raise ValueError(f"Unknown persona ID: {persona_id}")
 
@@ -510,8 +364,22 @@ class PersonaEngine:
         if self.NAME_INQUIRY_PATTERN.search(user_text):
             return self.answer_name_inquiry(pid, audience_has_children=has_children)
 
-        # Special handling for D.U.M.-E (1-3 words max to humans + servo_whir + hardware card)
+        # Special handling for D.U.M.-E (1-3 words max to humans, unless solemn high-stakes override)
         if pid == "dume":
+            if is_high:
+                spoken = "I am right here with the family. All mechanical and workshop systems are standing by to keep everyone safe."
+                cue = "servo_whir"
+                return PersonaResponse(
+                    persona_id="dume",
+                    spoken_text=spoken,
+                    sound_cue=cue,
+                    ui_card={
+                        "title": "D.U.M.-E Solemn Override",
+                        "status": "comfort_and_vigilance",
+                        "detail": spoken,
+                    },
+                    is_high_stakes=True,
+                )
             lower_txt = user_text.lower()
             if actuation_report and not actuation_report.get("executed", True):
                 spoken = "Door access denied"
@@ -546,6 +414,7 @@ class PersonaEngine:
                     "biometric_confidence": speaker.get("confidence"),
                     "status": spoken,
                 },
+                is_high_stakes=is_high,
             )
 
         # Special handling for U (strictly 1 word to humans from allowed list + camera_shutter + sensor card)

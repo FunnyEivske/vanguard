@@ -5,6 +5,7 @@ and speech tier enforcement for J.A.R.V.I.S., F.R.I.D.A.Y., E.D.I.T.H., D.U.M.-E
 """
 
 from __future__ import annotations
+import inspect
 
 from dataclasses import dataclass, field
 from typing import Any
@@ -191,12 +192,17 @@ class ConversationManager:
         if "what does your name mean" in lower_text or "name meaning" in lower_text or "hva betyr navnet" in lower_text:
             persona_resp = self.persona_engine.answer_name_inquiry(target_pid)
         else:
-            persona_resp = await self.persona_engine.generate_response(
+            resp_val = self.persona_engine.generate_response(
                 persona_id=target_pid,
+                user_text=text,
                 prompt=text,
                 context_tags=context_tags,
                 llm_provider=self.llm_provider,
             )
+            if inspect.isawaitable(resp_val):
+                persona_resp = await resp_val
+            else:
+                persona_resp = resp_val
 
         # 7. Check for daemon background reactions
         daemon_actions: list[PersonaResponse] = []
