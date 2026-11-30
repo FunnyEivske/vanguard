@@ -1,13 +1,14 @@
 connectors:
   google_workspace:
-    name: "Google Workspace (Gmail, Kalender, Drive)"
-    enabled: false
-    auth_type: "oauth2"
-    credentials_file: "config/google_credentials.json"
-    description: "Lese e-poster, forberede utkast, administrere kalenderavtaler og byggebudsjett."
+    auth_type: oauth2
+    credentials_file: config/google_credentials.json
+    description: Lese e-poster, forberede utkast, administrere kalenderavtaler og
+      byggebudsjett.
+    enabled: true
+    name: Google Workspace (Gmail, Kalender, Drive)
   home_assistant:
-    name: "Home Assistant Smarthusbro"
-    enabled: false
-    base_url: "http://127.0.0.1:8123"
-    token_env_var: "HA_TOKEN"
-    description: "Styring av lys, dørlåser, sensorer og rom-tilstedeværelse."
+    base_url: http://127.0.0.1:8123
+    description: Styring av lys, dørlåser, sensorer og rom-tilstedeværelse.
+    enabled: true
+    name: Home Assistant Smarthusbro
+    token_env_var: HA_TOKEN
