@@ -1,0 +1,15 @@
+[Unit]
+Description=V.A.N.G.U.A.R.D. 0-Token RuleWatcher & Topology Observer Daemon
+After=network.target
+
+[Service]
+Type=simple
+User=eivind
+WorkingDirectory=/home/eivind/vanguard
+Environment="PYTHONPATH=/home/eivind/vanguard/src"
+ExecStart=/home/eivind/vanguard/venv/bin/python /home/eivind/vanguard/scripts/rule_watcher.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
