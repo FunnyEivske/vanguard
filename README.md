@@ -2,126 +2,130 @@
 
 > **V**ersatile **A**rtificial **N**etwork for **G**lobal **U**tility, **A**utonomous **R**easoning, & **D**efense
 
-> 📄 **Masterplans (Norwegian):** [Full Masterplan (`docs/MASTER_PLAN.md`)](docs/MASTER_PLAN.md) | [Midlertidig Pre-House Masterplan (`docs/MIDLERTIDIG_MASTER_PLAN.md`)](docs/MIDLERTIDIG_MASTER_PLAN.md)
+> 📄 **Architectural Masterplans (Norwegian):**  
+> • **[Full Masterplan (`docs/MASTER_PLAN.md`)](docs/MASTER_PLAN.md)** — Permanent target blueprint for the physical house (Home Assistant, UniFi, room-to-room traversal, robotics, MCP engineering tools, & mobile/car roaming).  
+> • **[Midlertidig Masterplan (`docs/MIDLERTIDIG_MASTER_PLAN.md`)](docs/MIDLERTIDIG_MASTER_PLAN.md)** — Pre-house deployment plan while the physical house is still under construction (24/7 server workers, self-hosted SIP calls on Android Auto, Google Workspace, Open WebUI/Discord, & AI-free trigger monitors).  
+> • **[AI Pair-Programming Rules (`GEMINI.md`)](GEMINI.md)** — Engineering invariants and guardrails for Gemini CLI.
 
-A home and mobile ambient AI operating substrate designed for a human family. Five distinct AI members of the household live alongside human family members, continuously listening, maintaining situational awareness, communicating with humans and each other, and executing autonomous tasks via managed tools.
+**V.A.N.G.U.A.R.D.** is a self-hosted, spatially aware, event-driven **ambient AI operating substrate** designed for a human household, workshops, mobile phones, and vehicles.
 
-----
-
-## 🏛 System Identity & Substrate
-
-- **V.A.N.G.U.A.R.D. is the neutral operating system and silent infrastructure** — it is **NOT** a person.
-- V.A.N.G.U.A.R.D. cannot speak and has no avatar, voice, or persona prompt. To the household, it is known simply as "the network" or "the house".
-- All five personas are fully self-aware that they exist within, execute on, and utilize V.A.N.G.U.A.R.D. as their shared host platform.
-- **P.E.R.S.O.N.A.** (*Persistent Embodied Reasoning System Orchestrating Networked Agents*) is the internal persona engine governing personas, drives, bonds, and skills.
-- **Design Rule 1**: **Humans lead**. No AI directs other AIs without human consent, no AI overrides a human instruction, and no AI is a default speaker. All coordination routes through VANGUARD core.
+Unlike conventional chatbots that wrap a single LLM in interchangeable prompts, V.A.N.G.U.A.R.D. is a **silent, neutral infrastructure layer** running **five independent AI household personas** (`J.A.R.V.I.S.`, `F.R.I.D.A.Y.`, `E.D.I.T.H.`, `D.U.M.-E`, and `U`). Each persona runs as an isolated worker process with its own dedicated local Ollama model, independent cloud API keys, private SQLite memory partition, tool permissions, and single physical or mobile location.
 
 ---
 
-## 👥 The Household Personas
+## 🏛 1. Core Architectural Invariants
 
-| Persona | Role | Archetype & Dialect | Name Meaning & Attitude | Vocal Profile & Constraints |
+1. **V.A.N.G.U.A.R.D. Is the Silent Substrate — NOT a Person**:
+   - V.A.N.G.U.A.R.D. is the nervous system, event bus, spatial router, permission gate, and hardware bridge. It **cannot speak**, has **no avatar**, and possesses **no persona prompt**. To the household, it is simply *"the network"* or *"the house"*.
+2. **P.E.R.S.O.N.A. True Multi-Agent Isolation**:
+   - **P**ersistent **E**mbodied **R**easoning **S**ystem **O**rchestrating **N**etworked **A**gents.
+   - Each persona runs as an independent async `AgentWorker` with its own `LLMRouter`, `PrivateMemoryStore`, task queue, and tool permissions—allowing `J.A.R.V.I.S.` to speak with Eivind on the second floor while `F.R.I.D.A.Y.` simultaneously talks with Mika in the kitchen or car.
+3. **Single-Location Presence & Spatial Traversal**:
+   - An AI persona cannot occupy two rooms at once. Personas move room-by-room through the house's weighted `SpatialGraph` (and across stairs) when summoned, or bind to mobile/vehicle sessions (`phone_eivind`, `car_eivind`) when away from home.
+4. **Zero-Token Idle & AI-Free Monitoring (`RuleWatcher`)**:
+   - Routine polling, sensor thresholds, and heartbeats run in plain Python / Home Assistant at **$0 token cost**. Personas stay asleep until woken by a human call, peer whisper, or verified threshold trigger (`PersonaWakeEvent`).
+5. **Humans Lead & Anti-"I, Robot" Constitution**:
+   - **Eivind** and **Mika** hold absolute authority. No AI can ever restrict human freedom, lock family members out, fabricate data (strict truth contract), or execute high-risk physical/financial actions without explicit confirmation.
+
+---
+
+## 👥 2. The Five Household Personas
+
+| Persona | Acronym & Identity | Role & Domain | Vocal Profile & Constraints | Compute Routing |
 | :--- | :--- | :--- | :--- | :--- |
-| **J.A.R.V.I.S.** | Security & Architecture Lead | Dignified British gentleman & estate butler (RP) | *"Just A Rather Very Intelligent System"* — Quietly proud, dry, prefers "Jarvis". | Calm, measured cadence, velvet tone, never raises voice. Temporary crisis Lead Mode (user-overridable). |
-| **F.R.I.D.A.Y.** | Tactical & Telemetry Lead | Pragmatic, sharp Celtic lady (Scottish lilt) | *"Female Replacement Initiative Digital Assistant Yield"* — Matter-of-fact, quips about "replacement". | Crisp, melodic, no-nonsense. Leads with risk first, numbers second, recommendation third. Confidante to Eivind. |
-| **E.D.I.T.H.** | Simulation & Recreation Lead | Eccentric, energetic inventor (Transatlantic) | *"Even Dead I'm The Hero"* — Loves it, delivers with theatrical flair. | Fast-talking, lively cadence. Sandboxed tools only, zero door actuation authority, destructive commands require consent. |
-| **D.U.M.-E** | Workshop Daemon | Literal, loyal hydraulic mechanic | *"Dumb Utility Machine Engine"* (Nickname: "Dumper") — Silent to questions; servo whir + diagnostic card. | 1–3 words max to humans ("Heat high", "Jarvis stalled"). Full diagnostics to siblings over internal bus. |
-| **U** | Sensory Daemon & Archivist | Silent, watchful archivist | *"Unit"* — Responds with single spoken confirmation ("Unit") + screen diagnostic + shutter sound cue. | Strictly single-word vocalizations to humans ("Confirmed", "Scanning", "Alert"). Full telemetry to siblings over bus. |
-
-### Shared Lore & Bond
-All personas know each other's full names, acronym meanings, and histories. Teasing is affectionate and fraternal, but stops immediately if a daemon flags an anomaly or if any family member is distressed.
+| **J.A.R.V.I.S.** | *"Just A Rather Very Intelligent System"* — Dignified British estate butler (RP); prefers *"Jarvis"*. | Security, Architecture, Coding & Perimeter Lead | Calm, velvet cadence, dry wit. Sole exterior door/lock authority. Temporary crisis Lead Mode (user-overridable). | **Local**: `gemma3:12b` / `qwen2.5:14b`<br>**Cloud**: Anthropic Claude / Gemini Frontier (`JARVIS_*`) |
+| **F.R.I.D.A.Y.** | *"Female Replacement Initiative Digital Assistant Yield"* — Sharp, pragmatic Scottish lady; prefers *"Friday"*. | Tactical Operations, Telemetry, Logistics & Finance | Crisp, melodic, no-nonsense. Leads with **risk first, numbers second, recommendation third**. | **Local**: `qwen2.5:14b` / `gemma3:12b`<br>**Cloud**: Google Gemini Pro (`FRIDAY_*`) |
+| **E.D.I.T.H.** | *"Even Dead I'm The Hero"* — Eccentric, energetic inventor (Transatlantic). | Simulation, CAD/3D Lab, Creative & Family Recreation | Fast-talking, lively cadence. Sandboxed tools only; **zero** exterior door/lock authority. | **Local**: `gemma3:12b` / `llama3.1:8b`<br>**Cloud**: Google Gemini / Claude (`EDITH_*`) |
+| **D.U.M.-E** | *"Dumb Utility Machine Engine"* (Nickname: *"Dumper"*) — Literal, loyal hydraulic mechanic. | Workshop, 3D Printers, Robotics & Process Daemon | **1–3 words max** to humans (*"Heat high"*, *"Print stalled"*). Full diagnostics over internal bus. | **Local-First ($0)**: `gemma3:4b` / `phi4` (`DUME_LOCAL_MODEL`) |
+| **U** | *"Unit"* — Silent, watchful archivist & sensory observer. | UniFi Cameras, Biometric Indexing & Log Daemon | Strictly **single-word vocalizations** (*"Confirmed"*, *"Alert"*, *"Unit"*) + screen card & shutter cue. | **Local Vision ($0)**: `llama3.2-vision:11b` (`U_LOCAL_MODEL`) |
 
 ---
 
-## 🔒 Memory Architecture: 3-Tier Selective Sharing
+## 🔄 3. Two-Stage Deployment: Pre-House ➔ Permanent House
 
-1. **Private Memory Partition**: Dedicated, isolated SQLite partition per persona. Sibling A cannot inspect Sibling B's internal reasoning or private scratchpads.
-2. **Directed Peer Sharing (Selective Whispers)**: Point-to-point confidential events on the internal agent bus (e.g., Friday can share an alert directly with Jarvis without broadcasting to Edith).
-3. **Shared Household Graph**: Unified semantic memory containing consolidated family knowledge, preferences, and verified household events accessible by all personas.
-
----
-
-## 🗣 Inter-Agent Vocalization Roadmap
-
-- **Silent Internal Bus (Default)**: Personas communicate over the internal event bus via high-speed structured messages and whispers.
-- **Speech Aloud Toggle**: Configurable in `config/system_settings.yaml` via `inter_agent_speech_aloud: false`. When flipped to `true`, personas physically vocalize back-and-forth in the room for collaborative planning, bantering, or task handoffs.
+1. **Pre-House Stage ([`docs/MIDLERTIDIG_MASTER_PLAN.md`](docs/MIDLERTIDIG_MASTER_PLAN.md))**:
+   - Runs 24/7 on the Linux home server before physical walls, room microphones, and ceiling speakers are installed.
+   - Connects via **Open WebUI**, **Google Chat / Discord** (each persona posting under its own name/avatar), **Google Workspace** (Gmail, Calendar, Drive, Sheets for house-building tracking), **self-hosted Asterisk SIP + local `faster-whisper` & `Piper`** for real two-way phone calls on **Android Auto**, and **AI-free `RuleWatcher` triggers**.
+2. **Permanent House Stage ([`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md))**:
+   - Connects directly to **Home Assistant** and **Ubiquiti UniFi** (`Protect` cameras + `Access` locks).
+   - Enables room-to-room spatial traversal, real-time voice + face biometric fusion (`IdentityFusionEngine`), 3D modeling/slicing/printing via **Blender MCP**, PCB design/DRC/ordering via **KiCad MCP**, indoor/outdoor robotics (vacuums, mowers, snow blowers, Tesla Bot/ROS2 bridge), and seamless car/phone roaming.
 
 ---
 
-## 🌐 Biometric Recognition, Online-First Architecture & Linux Server Constraints
+## 📁 4. Repository Structure
 
-- **Voice & Face Biometric Recognition**: J.A.R.V.I.S., F.R.I.D.A.Y., E.D.I.T.H., D.U.M.-E, and U continuously identify different household members and visitors by **acoustic voiceprint** (`VoiceIdentifier`) and **facial recognition** (`FaceIdentifier`), fused in real time per room via `IdentityFusionEngine` and backed by `BiometricStore` (`data/biometrics.db`).
-- **Online-First with Local Backup**:
-  - **Primary (Online)**: Cloud LLM APIs (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`), Online Whisper STT, and ElevenLabs / OpenAI TTS.
-  - **Backup (Local on Linux Server)**: Automatic failover to local Ollama (`http://localhost:11434`), local `faster-whisper` STT, and local `piper` / `espeak-ng` TTS over Linux ALSA (`aplay`/`arecord`), PulseAudio (`paplay`/`parecord`), PipeWire (`pw-play`), and V4L2 (`/dev/video0`).
-- **Bilingual from Day One**: Native support for English (`en-US`) and Norwegian (`nb-NO`). Preferred languages are defined per person in `config/people/*.yaml`.
-- **Room Presence Rule**: An AI persona cannot be active in two physical rooms simultaneously. Sessions cleanly migrate between rooms without phantom duplicates.
-- **Dynamic Roster**: Add new personas dynamically through YAML configuration in `config/personas/` and enroll new people via `vanguard enroll` without modifying core routing logic.
-
----
-
-## 📁 Repository Structure
-
-```
+```text
 vanguard/
+├── README.md                          # Repository overview & quickstart (this file)
+├── GEMINI.md                          # Engineering invariants & pair-programming rules for Gemini CLI
+├── pyproject.toml                     # Python 3.11+ package metadata, CLI scripts, Ruff & Pytest config
+├── .env.example                       # Sanitized template for per-persona API keys, HA, UniFi & Asterisk SIP
+├── .gitignore                         # Excludes .env, SQLite DBs, model weights, & workspace build artifacts
+├── docs/
+│   ├── MASTER_PLAN.md                 # Complete target house & robotics architecture (Norwegian)
+│   └── MIDLERTIDIG_MASTER_PLAN.md     # Pre-house server, Android Auto SIP & Google Workspace plan (Norwegian)
 ├── config/
-│   ├── system_settings.yaml       # Core settings, online-first/local-backup routing, Linux hardware mappings
-│   ├── people/                    # Family profiles (Eivind, wife, children, visitors)
-│   └── personas/                  # Persona definitions (JARVIS, FRIDAY, EDITH, DUM-E, U)
+│   ├── system_settings.yaml           # Runtime mode (pre_house/house), quiet hours, spend & loop caps
+│   ├── house_topology.yaml            # Floors, rooms, stairs, mobile/car zones, traversal times & device IDs
+│   ├── triggers.yaml                  # AI-free RuleWatcher thresholds & PersonaWakeEvent mappings
+│   ├── mcp_servers.yaml               # MCP server definitions (blender-mcp, kicad-mcp, google-workspace)
+│   ├── permissions.yaml               # 5-tier risk & biometric permission matrix per persona
+│   ├── people/                        # Family profiles (Eivind, Mika, children, guests) & language prefs
+│   └── personas/                      # Independent persona configs (jarvis, friday, edith, dum_e, u)
+├── workspaces/                        # Sandboxed engineering workspaces (cad_blender, pcb_kicad, orders)
 ├── src/
 │   └── vanguard/
-│       ├── cli.py                 # Operational CLI (`vanguard run`, `enroll`, `people`, `query`)
-│       ├── runtime.py             # Live household runtime orchestrator
-│       ├── core/                  # EventBus, FloorManager, PermissionRouter, KillSwitch, AuditLogger
-│       ├── senses/                # Voice ID, Face ID, IdentityFusion, BiometricStore, Enrollment, Diarization
-│       ├── persona/               # P.E.R.S.O.N.A. engine, Online-First/Local-Backup LLMClient, drives, OCC
-│       ├── memory/                # Persistent SQLite 3-tier memory: private partitions, whispers, shared graph
-│       └── output/                # Persona-specific TTS dispatch, UI cards, Linux ALSA/Pulse audio cues
-├── tests/                         # Comprehensive pytest test suite
-├── pyproject.toml                 # Package definition, CLI scripts, Ruff & Pytest configuration
-└── README.md
+│       ├── cli.py                     # CLI (`run`, `chat`, `call`, `enroll`, `people`, `move`, `approvals`)
+│       ├── runtime.py                 # Main async orchestrator managing workers, buses, SIP & triggers
+│       ├── core/                      # EventBus, RuleWatcher, SpatialRouter, FloorManager, PermissionRouter, ApprovalQueue, AuditLogger
+│       ├── voice_sip/                 # CallManager, AsteriskBridge, local faster-whisper STT, local Piper TTS
+│       ├── tools/                     # ToolRegistry, MCPClient, Blender3D, Print3D, KiCadPCB, Procurement, HomeAssistant, UniFi, Robotics, WebResearch
+│       ├── senses/                    # VoiceIdentifier, FaceIdentifier, IdentityFusionEngine, BiometricStore
+│       ├── persona/                   # Independent AgentWorker, LLMRouter (local + cloud), P.E.R.S.O.N.A. engine
+│       ├── memory/                    # Tier-1 PrivateStore, Tier-2 WhisperBus, Tier-3 HouseholdGraph
+│       └── output/                    # RoomAVRouter (routes speech/cards to room, phone, or car)
+└── tests/                             # Pytest suite covering triggers, SIP guardrails, traversal & permissions
 ```
 
 ---
 
-## 🚀 Quickstart (Linux Server)
+## 🚀 5. Quickstart (Linux Server, GitHub & Forgejo)
 
-### Prerequisites
-- Python 3.10+
-- Linux audio/video utilities (`alsa-utils`, `v4l-utils`, `ffmpeg`)
-- `pip install -e .[dev]`
-
-### Enrolling People (Voice & Face Biometrics)
 ```bash
-# Enroll a person from live Linux microphone & V4L2 camera
+# 1. Clone & install
+git clone <your-github-or-forgejo-url> vanguard
+cd vanguard
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e .[dev]
+cp .env.example .env
+
+# 2. Pull local Ollama models (zero-token runtime for voice calls & background daemons)
+ollama pull gemma3:12b
+ollama pull qwen2.5:14b
+ollama pull gemma3:4b
+ollama pull llama3.2-vision:11b
+
+# 3. Enroll household members (voiceprint & face embeddings stored locally in data/biometrics.db)
 vanguard enroll eivind --name "Eivind" --role family_head --record-mic --capture-cam
+vanguard enroll mika --name "Mika" --role family_head --record-mic --capture-cam
 
-# Or enroll from existing WAV and face image files
-vanguard enroll wife --name "Wife" --role family_head --voice-wav sample.wav --face-image face.jpg
+# 4. Run 24/7 server core or full house runtime
+vanguard run --mode pre_house
+# vanguard run --mode house --speak-aloud
 
-# List registered people and enrolled voice/face samples
-vanguard people
-```
-
-### Running the Live System
-```bash
-# Start interactive or live mic/camera household runtime
-vanguard run --room living_room --speak-aloud
-
-# Process a single query with voice/face verification
-vanguard query "Jarvis, check the perimeter sensors." --room office --speaker eivind
-```
-
-### Running Linter and Tests
-```bash
-# Run Ruff lint check
+# 5. Lint & test before pushing to GitHub / Forgejo
 ruff check .
-
-# Run Pytest suite
 pytest
 ```
 
+### Dual-Remote Sync (GitHub + Self-Hosted Forgejo)
+```bash
+git remote set-url --add --push origin git@github.com:<user>/vanguard.git
+git remote set-url --add --push origin git@<your-forgejo-host>:<user>/vanguard.git
+```
+
 ---
 
-## 🛡 Public-Ready Security Notice
-This repository contains clean system architecture and configuration definitions. **No model weights, raw voice datasets, biometric files, or secret keys** are stored in this repository.
+## 🛡 Security & Privacy Notice
+- **Zero Secrets in Git**: `.env`, API keys, OAuth tokens (`token_*.json`), Home Assistant/UniFi credentials, SIP passwords, `data/*.db`, and model weights are strictly gitignored.
+- **Local Failover**: If internet drops, all five personas automatically fail over to local Ollama models, local `faster-whisper` STT, and local `Piper` TTS while retaining full local Home Assistant and UniFi control.
