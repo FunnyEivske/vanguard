@@ -1,0 +1,29 @@
+servers:
+  blender:
+    name: "Blender 3D CAD & Modeling"
+    type: "stdio"
+    enabled: true
+    command: "/home/eivind/vanguard/venv/bin/python3"
+    args:
+      - "/home/eivind/vanguard/src/vanguard/tools/mcp/blender_server.py"
+    env:
+      PYTHONPATH: "/home/eivind/vanguard/src"
+      WORKSPACE_DIR: "/workspaces/cad_blender"
+    description: "3D-modellering, mesh-generering, STL/GLTF-eksport og rendering i /workspaces/cad_blender."
+    category: "3d_cad"
+  filesystem:
+    name: "Filsystem & Kodebaser"
+    type: "builtin"
+    enabled: true
+    allowed_dirs:
+      - "/home/eivind/vanguard"
+      - "/home/eivind/vanguard-cli"
+      - "/workspaces"
+    description: "Lese filer, skrive kode, inspisere mapper og kjøre tester i godkjente arbeidsområder."
+    category: "filesystem"
+  web_search:
+    name: "Nettilgang & Dokumentasjonssøk"
+    type: "builtin"
+    enabled: true
+    description: "Sanntids internettsøk og side-uthenting for å lese dokumentasjon og feilsøke."
+    category: "web"

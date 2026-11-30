@@ -8,6 +8,13 @@ from vanguard.memory.manager import ThreeTierMemoryManager
 from vanguard.memory.private_store import MemoryAccessError
 
 
+def test_three_tier_memory_manager_loads_cleanly() -> None:
+    """Verify that importing ThreeTierMemoryManager does not cause circular import errors."""
+    import vanguard.memory.manager
+    import vanguard.core.conversation
+    from vanguard.memory.manager import ThreeTierMemoryManager
+    assert ThreeTierMemoryManager is not None
+
 def test_private_memory_partition_isolation(memory_manager: ThreeTierMemoryManager) -> None:
     """Ensure Sibling A cannot inspect or write to Sibling B's private SQLite partition."""
     jarvis_partition = memory_manager.get_or_create_private_partition("jarvis")

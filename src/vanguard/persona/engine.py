@@ -58,15 +58,11 @@ class PersonaEngine:
         self.appraisal_engines: dict[str, OCCAppraisalEngine] = {}
 
         ai_cfg = self.system_settings.get("ai_backend", {})
-        self.llm_client = llm_client or LLMClient(
-            online_provider=ai_cfg.get("online_provider", "openai_compatible"),
-            online_model=ai_cfg.get("online_model", "gpt-4o"),
-            gemini_model=ai_cfg.get("gemini_model", "gemini-2.5-pro"),
-            anthropic_model=ai_cfg.get("anthropic_model", "claude-sonnet-4-20250514"),
-            backup_provider=ai_cfg.get("backup_provider", "ollama"),
-            ollama_url=ai_cfg.get("ollama_url", "http://localhost:11434"),
-            backup_model=ai_cfg.get("backup_model", "llama3.1:8b"),
-            temperature=float(ai_cfg.get("temperature", 0.6)),
+        from vanguard.system1.providers.router import LLMRouter
+        
+        self.llm_provider = LLMRouter(
+            tier1_model=ai_cfg.get("backup_model", "llama3.1:8b"),
+            tier2_model=ai_cfg.get("gemini_model", "gemini-2.5-pro")
         )
 
         self.reload_roster()
@@ -473,10 +469,11 @@ class PersonaEngine:
             house_snapshot=house_snapshot,
             actuation_report=actuation_report,
         )
-        llm_reply = self.llm_client.generate(
+        llm_reply = self.llm_provider.generate_sync(
+            prompt=user_text,
             system_prompt=sys_prompt,
-            user_message=user_text,
             persona_id=pid,
+            tier=2 if is_high else 1,
             speaker_context=speaker,
         )
 

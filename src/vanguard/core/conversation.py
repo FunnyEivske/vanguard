@@ -8,12 +8,13 @@ from __future__ import annotations
 import inspect
 
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, TYPE_CHECKING
 
 from vanguard.core.event_bus import EventBus
 from vanguard.core.events import DirectedMessageEvent, Event, EventCategory, SpeechRequest
 from vanguard.core.floor_manager import FloorManager
-from vanguard.memory.manager import ThreeTierMemoryManager
+if TYPE_CHECKING:
+    from vanguard.memory.manager import ThreeTierMemoryManager
 from vanguard.output.tts_dispatch import DispatchedUtterance, TTSDispatcher
 from vanguard.persona.engine import PersonaEngine, PersonaResponse
 from vanguard.senses.name_spotting import NameSpotter
